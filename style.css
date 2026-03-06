@@ -1,0 +1,415 @@
+/* 与登录页一致的蓝色主题 */
+* { box-sizing: border-box; }
+body {
+    font-family: "Segoe UI", "Microsoft YaHei", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    background: #e8e8e8;
+    color: #1f2933;
+}
+
+/* 顶栏：单行布局，左侧标题、右侧用户与退出 */
+.app-header {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+    color: #fff;
+    padding: 14px 24px;
+    box-shadow: 0 4px 12px rgba(30,64,175,0.25);
+}
+.app-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.12);
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+.app-header h1 { margin: 0; font-size: 1.35em; font-weight: 600; letter-spacing: 0.02em; color: #fff; }
+.app-header .header-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+}
+.app-header .subtitle { margin: 0; font-size: 13px; color: rgba(255,255,255,0.9); }
+.app-header .logout-link { flex-shrink: 0; }
+
+/* 主内容区 */
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    min-height: 60vh;
+    background: #f0f0f0;
+    box-shadow: 0 0 24px rgba(0,0,0,0.04);
+}
+
+/* 首页卡片网格 */
+.app-home .page-title { font-size: 1.25em; color: #1e40af; margin: 0 0 20px; font-weight: 600; }
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.module-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(37,99,235,0.08);
+    border: 1px solid rgba(37,99,235,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.module-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37,99,235,0.15);
+}
+.module-card a {
+    display: block;
+    padding: 20px 18px;
+    color: #1f2933;
+    font-weight: 600;
+    text-decoration: none;
+    border-left: 4px solid #2563eb;
+}
+.module-card a:hover { color: #1d4ed8; background: #f8fafc; }
+
+/* 列表/表单页：侧栏 + 主区 */
+.app-layout {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+.app-sidebar {
+    flex: 0 0 200px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(37,99,235,0.06);
+    border: 1px solid rgba(37,99,235,0.08);
+}
+.app-sidebar nav a {
+    display: block;
+    padding: 10px 12px;
+    color: #1f2933;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+.app-sidebar nav a:hover { background: #eff6ff; color: #2563eb; }
+.app-main { flex: 1; min-width: 0; }
+
+/* 列表/表单页标题 */
+.app-page-title {
+    font-size: 1.35em;
+    color: #1f2933;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #2563eb;
+    font-weight: 600;
+}
+
+/* 表格 */
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(37,99,235,0.08);
+    border: 1px solid rgba(37,99,235,0.1);
+    background: #fff;
+}
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 12px 14px; text-align: left; }
+th {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+tr:nth-child(even) { background: #f8fafc; }
+tr:hover td { background: #eff6ff; }
+td { border-bottom: 1px solid rgba(37,99,235,0.06); }
+
+/* 表单卡片 */
+.form-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    max-width: 480px;
+    box-shadow: 0 2px 12px rgba(37,99,235,0.08);
+    border: 1px solid rgba(37,99,235,0.1);
+    border-left: 4px solid #2563eb;
+}
+.form .field { margin-bottom: 16px; }
+.form label { display: block; margin-bottom: 5px; font-weight: 500; color: #1f2933; }
+.form label .req { color: #2563eb; }
+.form input, .form select, .form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+}
+.form input:focus, .form select:focus, .form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+}
+.form textarea { min-height: 72px; resize: vertical; }
+.form .btn { margin-top: 22px; }
+
+/* Error messages */
+.err {
+    color: #C0392B;
+    margin: 0 0 16px;
+    padding: 12px 16px 12px 40px;
+    background: #FDEDEC;
+    border-radius: 8px;
+    border-left: 4px solid #C0392B;
+    list-style: disc;
+}
+.err li { margin: 4px 0; }
+
+/* 按钮：与登录页一致的蓝色 */
+button, .btn button {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-size: 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+button:hover, .btn button:hover { background: #1d4ed8; }
+
+/* 表格内操作链接 */
+.actions a { margin-right: 14px; color: #2563eb; font-weight: 500; }
+.actions a:hover { color: #1d4ed8; text-decoration: underline; }
+.actions a:last-child { color: #C0392B; }
+.actions a:last-child:hover { color: #A93226; }
+
+/* 登录提示框（其他页若引用） */
+.wrap-login { max-width: 440px; }
+.form-login .field { margin-bottom: 14px; }
+.login-hint-box { margin-top: 24px; padding: 14px 16px; background: #eff6ff; border-radius: 8px; border-left: 4px solid #2563eb; }
+.login-hint-title { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #1f2933; }
+.login-hint-item { margin: 4px 0; font-size: 13px; color: #1f2933; }
+.logout-link { flex-shrink: 0; color: rgba(255,255,255,0.9); font-weight: normal; }
+.logout-link:hover { color: #fff; }
+
+/* 通用导航 */
+.nav {
+    margin-bottom: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(37,99,235,0.12);
+}
+.nav a { margin-right: 16px; color: #1f2933; font-weight: 500; text-decoration: none; }
+.nav a:hover { color: #2563eb; }
+h1 { font-size: 1.35em; margin: 0 0 12px; color: #1f2933; }
+
+/* ========== MIRA 风格登录页 ========== */
+.login-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", "Microsoft YaHei", Tahoma, Geneva, Verdana, sans-serif;
+}
+.login-card {
+    display: flex;
+    width: 100%;
+    max-width: 720px;
+    min-height: 420px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+.login-card-left {
+    flex: 1;
+    padding: 40px 36px;
+    min-width: 0;
+}
+.login-title {
+    margin: 0 0 28px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1f2933;
+    text-align: center;
+}
+.login-err {
+    margin-bottom: 16px;
+}
+.login-form .field {
+    margin-bottom: 18px;
+}
+.login-form .field-role {
+    margin-bottom: 22px;
+}
+.login-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #1f2933;
+    font-size: 14px;
+}
+.login-form .req {
+    color: #c0392b;
+}
+.login-form input,
+.login-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+}
+.login-form input:focus,
+.login-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+.login-actions {
+    margin-top: 8px;
+}
+.btn-login {
+    width: 100%;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-login:hover {
+    background: #1d4ed8;
+}
+.login-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+}
+.login-links a {
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+}
+.login-links a:hover {
+    text-decoration: underline;
+}
+.login-card-right {
+    flex: 0 0 48%;
+    min-width: 280px;
+    position: relative;
+}
+.login-right-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-right-shapes {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+/* 六边形与几何图形 */
+.login-right-shapes::before {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 80px;
+    top: 18%;
+    left: 12%;
+    background: rgba(255,255,255,0.08);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.login-right-shapes::after {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 52px;
+    bottom: 22%;
+    right: 18%;
+    border: 1px solid rgba(255,255,255,0.2);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.login-right-bg::before {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 63px;
+    top: 55%;
+    left: 25%;
+    border: 1px solid rgba(255,255,255,0.12);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.login-right-bg::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 52px;
+    top: 25%;
+    right: 10%;
+    background: rgba(255,255,255,0.05);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.login-right-content {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 24px 28px;
+    border-radius: 8px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+.login-right-content p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #fff;
+    font-weight: 500;
+}
+
+/* 登录页响应式：小屏时右侧隐藏或上下排列 */
+@media (max-width: 640px) {
+    .login-card {
+        flex-direction: column;
+        max-width: 100%;
+        margin: 16px;
+    }
+    .login-card-right {
+        min-width: 0;
+        min-height: 180px;
+    }
+    .login-card-left {
+        padding: 32px 24px;
+    }
+}
